@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  backend:
+    build:
+      context: ../
+      dockerfile: ./skill-13-deployment-fullstack/docker/backend.Dockerfile
+    container_name: fullstack_backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../target:/app/target:ro
+    depends_on:
+      - frontend
+
+  frontend:
+    build:
+      context: ./
+      dockerfile: ./nginx.Dockerfile
+    container_name: fullstack_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
